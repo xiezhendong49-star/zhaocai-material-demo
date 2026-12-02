@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="material-demo-hosting" content="github-pages">
   <title>Materials · IDEAFUSION</title>
-  <link rel="stylesheet" href="styles.css?v=verify-demo">
+  <link rel="stylesheet" href="styles.css?v=header-verification">
   <link rel="stylesheet" href="panels.css">
   <script defer src="seed-en.js"></script>
   <script defer src="assets/category-samples-en.js"></script>
@@ -23,6 +23,11 @@
         <a href="https://www.global-ideafusion.com/inspiration" target="_blank" rel="noopener">Inspiration</a>
         <span>Discovery</span><span>Projects</span>
       </nav>
+      <div class="demo-verification" id="demo-verification" role="group" aria-label="Demo verification status">
+        <span aria-hidden="true">Demo</span>
+        <button type="button" data-demo-verified="false" aria-pressed="true">Unverified</button>
+        <button type="button" data-demo-verified="true" aria-pressed="false">Verified</button>
+      </div>
       <div class="site-locale">
         <details class="site-switch">
           <summary title="Switch site">Global Site</summary>
@@ -48,13 +53,6 @@
         <a class="find-brand-entry" href="https://www.global-ideafusion.com/brand" target="_blank" rel="noopener">Search brands <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
       </div>
       <div class="result-tools" role="group" aria-label="Material list actions">
-        <div class="result-tools-start">
-          <div class="demo-verification" id="demo-verification" role="group" aria-label="Demo verification status">
-            <span aria-hidden="true">Demo</span>
-            <button type="button" data-demo-verified="false" aria-pressed="true">Unverified</button>
-            <button type="button" data-demo-verified="true" aria-pressed="false">Verified</button>
-          </div>
-        </div>
         <div class="result-tools-end">
           <label class="price-sort" id="demo-price-sort" hidden>
             <span class="sr-only">Sort by</span>
