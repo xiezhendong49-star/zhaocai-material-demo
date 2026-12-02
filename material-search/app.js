@@ -50,6 +50,8 @@
   let error = null;
   let hasNext = false;
   let items = [];
+  let demoVerified = false;
+  let priceOrder = 'default';
   const batchButton = $('batch-collect');
   const selectedMaterials = new Map();
   let batchFeedbackTimer;
@@ -381,13 +383,39 @@
   function displayCategory(item) {
     return list(item.categoryPath).at(-1)?.label || '';
   }
+  function positivePrice(value) {
+    const amount=Number(value);
+    return Number.isFinite(amount) && amount>0 ? amount : null;
+  }
+  function publicPrice(item) {
+    return item.priceLocked ? null : (positivePrice(item.priceMin) ?? positivePrice(item.priceMax));
+  }
   function displayPrice(item) {
-    const n = (v) => v != null && Number.isFinite(Number(v)) ? Number(v).toLocaleString(uiText('zh-CN','en-US'),{useGrouping:false,maximumFractionDigits:2}) : '';
-    if (item.priceMin!=null && Number(item.priceMin)>0) {
-      const a=n(item.priceMin), b=n(item.priceMax);
-      return {text:currency+a+(b&&b!==a?'–'+uiText('','$')+b:''), locked:false};
+    const amount=publicPrice(item);
+    if (!demoVerified && (amount!==null || item.priceLocked)) {
+      return {text:uiText('认证查看价格','Verify to view price'),locked:true};
     }
-    return {text:item.priceLocked?uiText('认证查看价格','Verify to view price'):'',locked:Boolean(item.priceLocked)};
+    if (amount===null) {
+      return {text:item.priceLocked?uiText('暂无公开报价','No public quote'):'',locked:Boolean(item.priceLocked)};
+    }
+    const format=value=>value.toLocaleString(uiText('zh-CN','en-US'),{useGrouping:false,maximumFractionDigits:2});
+    const max=positivePrice(item.priceMax);
+    return {text:currency+format(amount)+(max!==null && max>amount ? '–'+uiText('','$')+format(max) : ''),locked:false};
+  }
+  function canSortDemoPrices() {
+    return demoVerified && !loading && !error && !hasNext && matchesDisplayedScope() &&
+      items.some(item=>publicPrice(item)!==null);
+  }
+  function compareDemoPrices(a,b) {
+    const left=publicPrice(a), right=publicPrice(b);
+    if (left===null) return right===null?0:1;
+    if (right===null) return -1;
+    return priceOrder==='priceAsc'?left-right:right-left;
+  }
+  function renderDemoPrices() {
+    renderCards();
+    if (controller && !loading) hydrateCategories(serial,controller.signal);
+    updateResultState();
   }
   function photoButton(item) {
     const image=item.image?'<img '+(Number(item.renderIndex)<4?'fetchpriority="high"':'loading="lazy"')+' decoding="async" src="'+escape(item.image)+'" alt="'+escape(item.name)+'">':'';
@@ -460,7 +488,8 @@
   function renderCards(animateNew=false) {
     const host=$('gallery');
     const previous=animateNew?new Set([...host.children].map(card=>card.dataset.sku)):null;
-    host.innerHTML=items.map((item,i)=>{
+    const displayItems=priceOrder==='default'?items:[...items].sort(compareDemoPrices);
+    host.innerHTML=displayItems.map((item,i)=>{
       const enters=previous && !previous.has(item.skuId);
       const choice=batchButton && item.skuId?'<label class="card-check"><input class="card-check-input" type="checkbox" data-select-sku="'+
         escape(item.skuId)+'" aria-label="'+uiText('选择 ','Select ')+escape(item.name)+'"'+(selectedMaterials.has(item.skuId)?' checked':'')+'></label>':'';
@@ -488,6 +517,8 @@
     progress.hidden=!text;
   }
   function updateResultState() {
+    $('demo-price-sort').hidden=!canSortDemoPrices();
+    $('sort-select').value=priceOrder;
     const box=$('result-state');
     const current=matchesDisplayedScope() && items.length>0;
     const results=$('results');
@@ -587,6 +618,7 @@
 
   async function refresh({more=false,notice='',delay=0}={}) {
     if (more && loading) return;
+    if (!more) priceOrder='default';
     const request = snapshot();
     request.page=more?state.page+1:1;
     const epoch = ++serial;
@@ -773,6 +805,23 @@
   $('search-form').addEventListener('submit',(e)=>{
     e.preventDefault();
     submitSearch($('search-input').value.trim());
+  });
+  $('demo-verification').addEventListener('click',(e)=>{
+    const button=e.target.closest('[data-demo-verified]');
+    if (!button) return;
+    const next=button.dataset.demoVerified==='true';
+    if (next===demoVerified) return;
+    demoVerified=next;
+    priceOrder='default';
+    for (const option of $('demo-verification').querySelectorAll('[data-demo-verified]')) {
+      option.setAttribute('aria-pressed',String(option===button));
+    }
+    renderDemoPrices();
+  });
+  $('sort-select').addEventListener('change',(e)=>{
+    if (!canSortDemoPrices()) return;
+    priceOrder=e.target.value;
+    renderDemoPrices();
   });
   $('mobile-filter').addEventListener('click',()=>{mobileOpen=!mobileOpen;if (!mobileOpen) closePanel(false);renderSidebar();});
   $('sidebar').addEventListener('input',(e)=>{
