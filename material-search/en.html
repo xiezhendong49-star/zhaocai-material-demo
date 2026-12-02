@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="material-demo-hosting" content="github-pages">
   <title>Materials · IDEAFUSION</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=sort-visibility">
   <link rel="stylesheet" href="panels.css">
   <script defer src="seed-en.js"></script>
   <script defer src="assets/category-samples-en.js"></script>
   <script defer src="catalog.js"></script>
   <script defer src="panels.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=sort-visibility"></script>
 </head>
 <body class="material-list material-en">
   <header class="site-header">
@@ -49,14 +49,6 @@
       </div>
       <div class="result-tools" role="group" aria-label="Material list actions">
         <div class="result-tools-end">
-          <label class="sort-control">
-            <span class="sr-only">Sort by</span>
-            <select id="sort-select">
-              <option value="default">Best match</option>
-              <option value="priceAsc">Price: low to high</option>
-              <option value="priceDesc">Price: high to low</option>
-            </select>
-          </label>
           <div class="batch-actions" role="group" aria-label="Batch save actions">
             <button id="batch-collect" class="batch-collect" type="button" aria-haspopup="dialog" aria-controls="batch-dialog" disabled>Save selected</button>
             <button id="batch-clear" class="batch-clear" type="button" hidden>Clear</button>

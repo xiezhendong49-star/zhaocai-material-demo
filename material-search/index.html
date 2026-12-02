@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="material-demo-hosting" content="github-pages">
   <title>找物料 · 兆材云库</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=sort-visibility">
   <link rel="stylesheet" href="panels.css">
   <script defer src="seed.js"></script>
   <script defer src="assets/professional-fields-cn.js"></script>
   <script defer src="assets/category-samples-cn.js"></script>
   <script defer src="catalog.js"></script>
   <script defer src="panels.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=sort-visibility"></script>
 </head>
 <body class="material-list material-cn">
   <header class="site-header">
@@ -58,14 +58,6 @@
           <span>有无缝贴图</span>
         </label>
         <div class="result-tools-end">
-          <label class="sort-control">
-            <span class="sr-only">排序方式</span>
-            <select id="sort-select">
-              <option value="default">综合排序</option>
-              <option value="priceAsc">价格从低到高</option>
-              <option value="priceDesc">价格从高到低</option>
-            </select>
-          </label>
           <div class="batch-actions" role="group" aria-label="批量收藏操作">
             <button id="batch-collect" class="batch-collect" type="button" aria-haspopup="dialog" aria-controls="batch-dialog" disabled>批量收藏</button>
             <button id="batch-clear" class="batch-clear" type="button" hidden>取消选择</button>

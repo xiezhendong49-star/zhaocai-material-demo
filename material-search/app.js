@@ -108,16 +108,6 @@
       state.brands.length + state.colors.length + state.newMaterials.length + state.serviceAreas.length +
       Object.values(state.specs).reduce((sum, values) => sum + values.length, 0);
   }
-  function canSortByPrice() { return hasPrices && !state.query && !activeCount(); }
-  function syncSort() {
-    const sort = $('sort-select');
-    for (const option of [...sort.options].slice(1)) {
-      option.disabled = !canSortByPrice();
-      const text = option.value === 'priceAsc' ? uiText('价格从低到高','Price: Low to high') : uiText('价格从高到低','Price: High to low');
-      option.textContent = option.disabled ? text + uiText('（需认证）',' (unavailable)') : text;
-    }
-    sort.value = state.sort;
-  }
   function choice(option, selected, actionName, field='', radio=false) {
     const id = asId(option.id);
     const disabled = option.available === false && !selected;
@@ -597,7 +587,6 @@
 
   async function refresh({more=false,notice='',delay=0}={}) {
     if (more && loading) return;
-    if (!canSortByPrice()) state.sort='default';
     const request = snapshot();
     request.page=more?state.page+1:1;
     const epoch = ++serial;
@@ -613,7 +602,6 @@
     if (!more) {
       clearBatchSelection();
       renderChips();
-      syncSort();
       renderSidebar();
     }
     updateResultState();
@@ -786,7 +774,6 @@
     e.preventDefault();
     submitSearch($('search-input').value.trim());
   });
-  $('sort-select').addEventListener('change',(e)=>{state.sort=e.target.value; refresh();});
   $('mobile-filter').addEventListener('click',()=>{mobileOpen=!mobileOpen;if (!mobileOpen) closePanel(false);renderSidebar();});
   $('sidebar').addEventListener('input',(e)=>{
     const specId=e.target.dataset.specSearch;
