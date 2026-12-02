@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="material-demo-hosting" content="github-pages">
+  <title>找物料 · 兆材云库</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="panels.css">
+  <script defer src="seed.js"></script>
+  <script defer src="assets/professional-fields-cn.js"></script>
+  <script defer src="assets/category-samples-cn.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="panels.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="material-list material-cn">
+  <header class="site-header">
+    <div class="header-content">
+      <a class="site-logo" href="index.html" aria-label="兆材云库 · 找物料"><img id="logo" alt="兆材云库" hidden></a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="https://www.idea-fusion.com/" target="_blank" rel="noopener">首页</a>
+        <a href="index.html" class="current" aria-current="page">找物料</a>
+        <a href="https://www.idea-fusion.com/inspiration" target="_blank" rel="noopener">看案例</a>
+        <span>材料推荐</span><span>做项目</span>
+      </nav>
+      <div class="site-locale">
+        <span class="membership">开会员送灵感币</span>
+        <details class="site-switch">
+          <summary title="切换站点">中国站</summary>
+          <div class="site-switch-menu">
+            <a href="./index.html" lang="zh-CN" aria-current="page">中国站 · 简体中文</a>
+            <a href="./en.html?lang=en" lang="en">Global Site · English</a>
+          </div>
+        </details>
+        <span>CNY</span>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="toolbar">
+      <button class="mobile-filter plain" id="mobile-filter" aria-expanded="false">筛选</button>
+      <form class="search-form" id="search-form" role="search">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="search-input" type="search" aria-label="搜索物料" placeholder="搜索物料名称、型号、颜色或分类" autocomplete="off">
+        <button class="search-clear plain" id="search-clear" type="button" aria-label="清空关键词" title="清空关键词" hidden>×</button>
+        <button class="submit" type="submit">搜索</button>
+      </form>
+      <div class="toolbar-actions">
+        <a class="find-similar-entry" href="https://www.idea-fusion.com/material/searchImage?recognitionMode=similar">
+          <img src="assets/find-similar-entry.svg" alt="找同款" width="149" height="56">
+        </a>
+        <a class="find-brand-entry" href="https://www.idea-fusion.com/brand" target="_blank" rel="noopener">找品牌 <span aria-hidden="true">→</span><span class="sr-only">（在新标签页打开）</span></a>
+      </div>
+      <div class="result-tools" role="group" aria-label="物料列表操作">
+        <label class="seamless-filter" id="wallpaper-seamless" title="无缝贴图数据尚未接入 Demo" hidden>
+          <input id="seamless-only" type="checkbox" disabled>
+          <span>有无缝贴图</span>
+        </label>
+        <div class="result-tools-end">
+          <label class="sort-control">
+            <span class="sr-only">排序方式</span>
+            <select id="sort-select">
+              <option value="default">综合排序</option>
+              <option value="priceAsc">价格从低到高</option>
+              <option value="priceDesc">价格从高到低</option>
+            </select>
+          </label>
+          <div class="batch-actions" role="group" aria-label="批量收藏操作">
+            <button id="batch-collect" class="batch-collect" type="button" aria-haspopup="dialog" aria-controls="batch-dialog" disabled>批量收藏</button>
+            <button id="batch-clear" class="batch-clear" type="button" hidden>取消选择</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="filter-column">
+        <a class="render-list-entry" href="https://www.idea-fusion.com/material/searchImage?recognitionMode=render-list" aria-label="上传效果图，快速生成物料清单">
+          <video aria-hidden="true" width="300" height="136" autoplay muted loop playsinline poster="assets/render-to-material-list.png">
+            <source src="https://www.idea-fusion.com/static/media/render-to-material-list.aa23f3ee.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+          </video>
+        </a>
+        <aside class="filter-rail" aria-label="物料筛选">
+          <h1 class="rail-heading">筛选</h1>
+          <div class="sidebar-loading" id="sidebar-loading" aria-hidden="true" hidden></div>
+          <section id="selection" class="selection" aria-label="已选筛选" hidden></section>
+          <div class="sidebar" id="sidebar"></div>
+        </aside>
+      </div>
+      <section class="results" aria-label="物料列表" id="results" data-loading="skeleton" aria-busy="true">
+        <div id="progress" class="progress" hidden></div>
+        <div class="gallery" id="gallery" hidden></div>
+        <div class="gallery skeleton-gallery" id="result-skeleton" aria-hidden="true">
+          <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+          <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+          <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+        </div>
+        <div class="result-state" id="result-state" hidden></div>
+        <div class="load-bar" id="load-bar" hidden><button type="button" class="soft-button" id="load-more">加载更多</button></div>
+      </section>
+    </div>
+    <div class="filter-popover" id="filter-popover" hidden></div>
+    <dialog id="batch-dialog" class="batch-dialog" aria-labelledby="batch-dialog-title">
+      <form id="batch-form">
+        <header class="batch-dialog-head">
+          <h2 id="batch-dialog-title">加入物料库</h2>
+          <p id="batch-summary"></p>
+        </header>
+        <ul id="batch-preview" class="batch-preview" aria-label="已选物料"></ul>
+        <div class="batch-destination"><span>收藏分组</span><strong>我的收藏</strong></div>
+        <footer class="batch-dialog-actions">
+          <button id="batch-cancel" class="soft-button" type="button">取消</button>
+          <button id="batch-save" class="batch-save" type="submit">确认收藏</button>
+        </footer>
+      </form>
+    </dialog>
+    <div id="batch-feedback" class="batch-feedback" role="status" hidden></div>
+    <div class="sr-only" id="announcement" aria-live="polite"></div>
+  </main>
+</body>
+</html>

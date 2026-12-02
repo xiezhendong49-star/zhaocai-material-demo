@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="material-demo-hosting" content="github-pages">
+  <title>Materials · IDEAFUSION</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="panels.css">
+  <script defer src="seed-en.js"></script>
+  <script defer src="assets/category-samples-en.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="panels.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="material-list material-en">
+  <header class="site-header">
+    <div class="header-content">
+      <a class="site-logo" href="en.html?lang=en" aria-label="IDEAFUSION · Materials"><img id="logo" alt="IDEAFUSION" hidden></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="https://www.global-ideafusion.com/" target="_blank" rel="noopener">Home</a>
+        <a href="en.html?lang=en" class="current" aria-current="page">Materials</a>
+        <a href="https://www.global-ideafusion.com/inspiration" target="_blank" rel="noopener">Inspiration</a>
+        <span>Discovery</span><span>Projects</span>
+      </nav>
+      <div class="site-locale">
+        <details class="site-switch">
+          <summary title="Switch site">Global Site</summary>
+          <div class="site-switch-menu">
+            <a href="./index.html" lang="zh-CN">中国站 · 简体中文</a>
+            <a href="./en.html?lang=en" lang="en" aria-current="page">Global Site · English</a>
+          </div>
+        </details>
+        <span>USD</span>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="toolbar">
+      <button class="mobile-filter plain" id="mobile-filter" aria-expanded="false">Filters</button>
+      <form class="search-form" id="search-form" role="search">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="search-input" type="search" aria-label="Search materials" placeholder="Search materials by name, model, color or category" autocomplete="off">
+        <button class="search-clear plain" id="search-clear" type="button" aria-label="Clear search" title="Clear search" hidden>×</button>
+        <button class="submit" type="submit">Search</button>
+      </form>
+      <div class="toolbar-actions">
+        <a class="find-brand-entry" href="https://www.global-ideafusion.com/brand" target="_blank" rel="noopener">Search brands <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+      <div class="result-tools" role="group" aria-label="Material list actions">
+        <div class="result-tools-end">
+          <label class="sort-control">
+            <span class="sr-only">Sort by</span>
+            <select id="sort-select">
+              <option value="default">Best match</option>
+              <option value="priceAsc">Price: low to high</option>
+              <option value="priceDesc">Price: high to low</option>
+            </select>
+          </label>
+          <div class="batch-actions" role="group" aria-label="Batch save actions">
+            <button id="batch-collect" class="batch-collect" type="button" aria-haspopup="dialog" aria-controls="batch-dialog" disabled>Save selected</button>
+            <button id="batch-clear" class="batch-clear" type="button" hidden>Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="filter-column">
+        <aside class="filter-rail" aria-label="Material filters">
+          <h1 class="rail-heading">Filters</h1>
+          <div class="sidebar-loading" id="sidebar-loading" aria-hidden="true" hidden></div>
+          <section id="selection" class="selection" aria-label="Applied filters" hidden></section>
+          <div class="sidebar" id="sidebar"></div>
+        </aside>
+      </div>
+      <section class="results" aria-label="Material results" id="results" data-loading="skeleton" aria-busy="true">
+        <div id="progress" class="progress" hidden></div>
+        <div class="gallery" id="gallery" hidden></div>
+        <div class="gallery skeleton-gallery" id="result-skeleton" aria-hidden="true">
+          <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+          <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+          <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+        </div>
+        <div class="result-state" id="result-state" hidden></div>
+        <div class="load-bar" id="load-bar" hidden><button type="button" class="soft-button" id="load-more">Load more</button></div>
+      </section>
+    </div>
+    <div class="filter-popover" id="filter-popover" hidden></div>
+    <dialog id="batch-dialog" class="batch-dialog" aria-labelledby="batch-dialog-title">
+      <form id="batch-form">
+        <header class="batch-dialog-head">
+          <h2 id="batch-dialog-title">Save to material library</h2>
+          <p id="batch-summary"></p>
+        </header>
+        <ul id="batch-preview" class="batch-preview" aria-label="Selected materials"></ul>
+        <div class="batch-destination"><span>Collection</span><strong>My favorites</strong></div>
+        <footer class="batch-dialog-actions">
+          <button id="batch-cancel" class="soft-button" type="button">Cancel</button>
+          <button id="batch-save" class="batch-save" type="submit">Save</button>
+        </footer>
+      </form>
+    </dialog>
+    <div id="batch-feedback" class="batch-feedback" role="status" hidden></div>
+    <div class="sr-only" id="announcement" aria-live="polite"></div>
+  </main>
+</body>
+</html>
